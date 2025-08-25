@@ -1,0 +1,131 @@
+{
+  "name": "ac-maintenance-form",
+  "description": "Professional AC maintenance form with digital signatures, PDF generation, and Excel export for Almuftah Trading and Contracting Co.",
+  "version": "1.0.0",
+  "homepage": "https://yourusername.github.io/ac-maintenance-form",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/yourusername/ac-maintenance-form.git"
+  },
+  "topics": [
+    "maintenance-form",
+    "ac-maintenance",
+    "digital-signature",
+    "pdf-generation",
+    "excel-export",
+    "hvac",
+    "web-app",
+    "javascript",
+    "html5",
+    "responsive-design",
+    "offline-capable",
+    "client-side",
+    "almuftah",
+    "qatar",
+    "contracting"
+  ],
+  "license": "MIT",
+  "languages": {
+    "HTML": 65.2,
+    "JavaScript": 28.4,
+    "CSS": 6.4
+  },
+  "features": [
+    "Digital signature capture with HTML5 Canvas",
+    "Automatic PDF report generation",
+    "Excel/CSV data export",
+    "Mobile-responsive design",
+    "Client-side form validation",
+    "Offline functionality",
+    "Professional branding for Almuftah Group",
+    "Technical readings capture (pressure, voltage, amperage)",
+    "Parts replacement tracking",
+    "Complaint status management"
+  ],
+  "screenshots": [
+    {
+      "name": "Main Form Interface",
+      "description": "Professional form layout with company branding"
+    },
+    {
+      "name": "Digital Signature Capture",
+      "description": "Touch-friendly signature pad for customer approval"
+    },
+    {
+      "name": "Generated PDF Report",
+      "description": "Complete maintenance report ready for printing"
+    },
+    {
+      "name": "Mobile Responsive View",
+      "description": "Form optimized for tablets and mobile devices"
+    }
+  ],
+  "tech_stack": {
+    "frontend": [
+      "HTML5",
+      "CSS3",
+      "Vanilla JavaScript"
+    ],
+    "libraries": [
+      "SignaturePad v4.0.0",
+      "jsPDF v2.5.1",
+      "html2canvas v1.4.1",
+      "SheetJS v0.18.5"
+    ],
+    "apis": [
+      "HTML5 Canvas API",
+      "File API",
+      "FormData API"
+    ]
+  },
+  "deployment": {
+    "github_pages": true,
+    "netlify": true,
+    "vercel": true,
+    "local": true,
+    "requirements": "Modern web browser, no server required"
+  },
+  "target_users": [
+    "HVAC Technicians",
+    "Maintenance Teams",
+    "Service Contractors",
+    "Facility Managers",
+    "Quality Control Teams"
+  ],
+  "industry": "HVAC & Facilities Management",
+  "region": "Qatar/Middle East",
+  "company": {
+    "name": "Almuftah Trading and Contracting Co. W.L.L.",
+    "division": "Technical and Service Division",
+    "group": "Almuftah Group"
+  },
+  "maintainer": {
+    "name": "mohiuddin",
+    "role": "Designer & Developer",
+    "contact": "github.com/mohiuddin"
+  },
+  "file_outputs": [
+    {
+      "type": "PDF",
+      "format": "MaintenanceReport_[Location]_[Date].pdf",
+      "description": "Complete visual maintenance report"
+    },
+    {
+      "type": "Excel",
+      "format": "MaintenanceData_[Location]_[Date].xlsx",
+      "description": "Structured data for analysis"
+    }
+  ],
+  "browser_support": {
+    "chrome": "60+",
+    "firefox": "55+",
+    "safari": "11+",
+    "edge": "60+",
+    "mobile": "iOS Safari 11+, Chrome Mobile 60+"
+  },
+  "setup_instructions": {
+    "quick_start": "Download index.html and open in browser",
+    "github_pages": "Fork repo → Settings → Pages → Deploy from main branch",
+    "local_development": "Clone repo and serve with local server or open directly"
+  }
+}

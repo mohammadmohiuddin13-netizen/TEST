@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Almuftah Ezdan Project - AC Maintenance Form</title>
+<script src="https://cdn.jsdelivr.net/npm/signature_pad@4.0.0/dist/signature_pad.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; background:#f4f7f6; margin:0; padding:20px; color:#333; }
+.form-container { max-width:850px; margin:0 auto; background:#fff; padding:30px; border-radius:10px; box-shadow:0 4px 15px rgba(0,0,0,0.1); border-top:5px solid #d9534f;}
+.form-header { text-align:center; margin-bottom:25px;}
+.form-header h1 { margin:0; font-size:26px; color:#d9534f;}
+.form-header h2 { margin:5px 0; font-size:20px; font-weight:500; color:#333;}
+.form-header p { margin:5px 0 0; color:#555;}
+fieldset { border:1px solid #ddd; border-radius:8px; padding:20px; margin-bottom:25px;}
+legend { font-weight:bold; font-size:18px; color:#d9534f; padding:0 10px;}
+.form-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:20px;}
+.form-group { display:flex; flex-direction:column;}
+label { font-weight:600; margin-bottom:8px;}
+label.required::after { content:" *"; color:red;}
+input[type="text"], input[type="date"], input[type="number"], select, textarea { width:100%; padding:10px; border:1px solid #ccc; border-radius:5px; font-size:16px; box-sizing:border-box; transition:border-color 0.3s;}
+input:focus, select:focus, textarea:focus { border-color:#d9534f; outline:none;}
+textarea { resize:vertical; min-height:80px;}
+.checkbox-group label { font-weight: normal;}
+.signature-pad-container { border:1px solid #ccc; border-radius:5px; position:relative; height:200px;}
+.signature-pad-canvas { width:100%; height:100%; border-radius:5px;}
+.clear-signature-btn { position:absolute; top:8px; right:8px; background:#6c757d; color:white; border:none; padding:5px 10px; border-radius:4px; font-size:12px; cursor:pointer;}
+.clear-signature-btn:hover { background:#5a6268;}
+.button-container { text-align:right; margin-top:30px;}
+button { padding:12px 25px; border:none; border-radius:5px; font-size:16px; cursor:pointer; transition:background-color 0.3s; color:#fff;}
+.submit-btn { background-color:#5cb85c;}
+.submit-btn:hover { background-color:#4cae4c;}
+.pdf-btn { background-color:#0275d8; margin-left:10px;}
+.pdf-btn:hover { background-color:#025aa5;}
+hr { border:0; border-top:1px solid #eee; margin:25px 0;}
+footer { text-align:center; font-size:12px; color:#555; margin-top:15px;}
+</style>
+</head>
+<body>
+
+<div class="form-container" id="form-to-print">
+<form id="acMaintenanceForm">
+<div class="form-header">
+<h1>ALMUFTAH EZDAN PROJECT - AC MAINTENANCE FORM</h1>
+<h2>ALMUFTAH TRADING AND CONTRACTING Co. W.L.L.</h2>
+<p>(Technical and Service Division) A Division of Almuftah Group</p>
+</div>
+
+<fieldset>
+<legend>Location and Date</legend>
+<div class="form-grid">
+<div class="form-group">
+<label for="location" class="required">LOCATION/EZDAN NO</label>
+<input type="text" id="location" name="location" required>
+</div>
+<div class="form-group">
+<label for="complainDate" class="required">Complain Date</label>
+<input type="date" id="complainDate" name="complainDate" required>
+</div>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>Equipment Details / Actual Complaint (Symptoms)</legend>
+<div class="form-group">
+<label class="required">Actual Complaint (Symptoms)</label>
+<div class="checkbox-group form-grid">
+<label><input type="checkbox" name="symptoms" value="Not Cooling"> Not Cooling</label>
+<label><input type="checkbox" name="symptoms" value="Not Working"> Not Working</label>
+<label><input type="checkbox" name="symptoms" value="No Power"> No Power</label>
+<label><input type="checkbox" name="symptoms" value="Water Leakage"> Water Leakage</label>
+<label><input type="checkbox" name="symptoms" value="Ice Formation"> Ice Formation</label>
+<label><input type="checkbox" name="symptoms" value="Bad Smell"> Bad Smell</label>
+<label><input type="checkbox" name="symptoms" value="Noise"> Noise</label>
+<label><input type="checkbox" name="symptoms" value="Compressor"> Compressor</label>
+<label><input type="text" name="otherSymptoms" placeholder="Other Symptoms"></label>
+</div>
+</div>
+<hr>
+<div class="form-grid">
+<div class="form-group"><label for="indoorModel" class="required">Indoor Model Number</label><input type="text" id="indoorModel" name="indoorModel" required></div>
+<div class="form-group"><label for="indoorSerial" class="required">Indoor Serial Number</label><input type="text" id="indoorSerial" name="indoorSerial" required></div>
+<div class="form-group"><label for="outdoorModel" class="required">Outdoor Model Number</label><input type="text" id="outdoorModel" name="outdoorModel" required></div>
+<div class="form-group"><label for="outdoorSerial" class="required">Outdoor Serial Number</label><input type="text" id="outdoorSerial" name="outdoorSerial" required></div>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>Defect / Maintenance</legend>
+<div class="form-group">
+<label>Initial diagnosis</label>
+<div class="checkbox-group form-grid">
+<label><input type="radio" name="diagnosis" value="Need Replacement Parts"> Need Replacement Parts</label>
+<label><input type="radio" name="diagnosis" value="Need Maintenance"> Need Maintenance</label>
+<label><input type="radio" name="diagnosis" value="Need Service"> Need Service</label>
+<label><input type="text" name="otherDiagnosis" placeholder="Other Diagnosis"></label>
+</div>
+</div>
+<hr>
+<div class="form-group">
+<label class="required">Actions Performed</label>
+<div class="checkbox-group form-grid">
+<label><input type="checkbox" name="actions" value="Fan Motor"> Fan Motor</label>
+<label><input type="checkbox" name="actions" value="Capacitor"> Capacitor</label>
+<label><input type="checkbox" name="actions" value="PCB / Control Board Unit"> PCB / Control Board Unit</label>
+<label><input type="checkbox" name="actions" value="Outdoor Remove"> Outdoor Remove</label>
+<label><input type="checkbox" name="actions" value="Filter / Blower Cleaning"> Filter / Blower Cleaning</label>
+<label><input type="checkbox" name="actions" value="Indoor Remove"> Indoor Remove</label>
+<label><input type="checkbox" name="actions" value="Leak Repair / Gas Charging"> Leak Repair / Gas Charging</label>
+<label><input type="text" name="otherActions" placeholder="Other Actions"></label>
+</div>
+</div>
+<hr>
+<div class="form-grid">
+<div class="form-group"><label for="suctionPressure">Suction Pressure (PSI)</label><input type="number" id="suctionPressure" name="suctionPressure"></div>
+<div class="form-group"><label for="dischargePressure">Discharge Pressure (PSI)</label><input type="number" id="dischargePressure" name="dischargePressure"></div>
+<div class="form-group"><label for="runningAmps">Running Amperage (Amps)</label><input type="number" step="0.1" id="runningAmps" name="runningAmps"></div>
+<div class="form-group"><label for="voltage">Voltage Reading (Volts)</label><input type="number" id="voltage" name="voltage"></div>
+</div>
+<hr>
+<div class="form-group">
+<label for="partsReplaced" class="required">Parts Replaced (if any)</label>
+<textarea id="partsReplaced" name="partsReplaced" placeholder="Enter parts or write 'N/A'" required></textarea>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>Replacement Unit</legend>
+<p style="color: #555; font-size: 14px;">To be filled only if the entire unit was replaced.</p>
+<div class="form-grid">
+<div class="form-group"><label for="newUnitSN1">New Unit S/N</label><input type="text" id="newUnitSN1" name="newUnitSN1"></div>
+<div class="form-group"><label for="newUnitSN2">New Unit S/N</label><input type="text" id="newUnitSN2" name="newUnitSN2"></div>
+</div>
+</fieldset>
+
+<fieldset>
+<legend>Completion Status & Signatures</legend>
+<div class="form-grid">
+<div class="form-group">
+<label for="complaintStatus" class="required">Complaint Status</label>
+<select id="complaintStatus" name="complaintStatus" required>
+<option value="">-- Select Status --</option>
+<option value="Completed">Completed</option>
+<option value="Pending - Awaiting Parts">Pending - Awaiting Parts</option>
+<option value="Pending - Customer Delay">Pending - Customer Delay</option>
+<option value="Requires Follow-up">Requires Follow-up</option>
+<option value="Other">Other</option>
+</select>
+</div>
+<div class="form-group">
+<label for="supervisor" class="required">Supervisor Name</label>
+<input type="text" id="supervisor" name="supervisor" value="KAMAL AHMED" readonly required>
+</div>
+</div>
+<hr>
+<div class="form-group">
+<label for="remarks">Technician's Remarks / Observations</label>
+<textarea id="remarks" name="remarks"></textarea>
+</div>
+<hr>
+<div class="form-group">
+<label for="technician" class="required">Attended Technician</label>
+<input type="text" id="technician" name="technician" placeholder="Enter technician's full name" required>
+</div>
+<hr>
+<div class="form-group">
+<label for="customerSignature" class="required">CUSTOMER SIGNATURE</label>
+<div class="signature-pad-container">
+<canvas id="signature-pad" class="signature-pad-canvas"></canvas>
+<button type="button" class="clear-signature-btn" data-action="clear">Clear</button>
+</div>
+<input type="hidden" id="signature-data" name="signature-data">
+</div>
+</fieldset>
+
+<div class="button-container">
+<button type="submit" class="submit-btn">Submit & Download PDF + Excel</button>
+</div>
+<footer>Designed by @mohiuddin</footer>
+</form>
+</div>
+
+<script>
+const canvas = document.querySelector("#signature-pad");
+const clearButton = document.querySelector("[data-action='clear']");
+const signatureDataInput = document.getElementById('signature-data');
+const form = document.getElementById('acMaintenanceForm');
+
+// Initialize SignaturePad
+const signaturePad = new SignaturePad(canvas, { backgroundColor: 'rgb(255,255,255)' });
+function resizeCanvas() {
+    const ratio = Math.max(window.devicePixelRatio || 1, 1);
+    canvas.width = canvas.offsetWidth * ratio;
+    canvas.height = canvas.offsetHeight * ratio;
+    canvas.getContext("2d").scale(ratio, ratio);
+    signaturePad.clear();
+}
+window.addEventListener("resize", resizeCanvas);
+resizeCanvas();
+
+clearButton.addEventListener("click", () => {
+    signaturePad.clear();
+    signatureDataInput.value = "";
+});
+
+// Validate form
+function validateForm() {
+    if (!form.checkValidity()) { form.reportValidity(); return false; }
+    if (signaturePad.isEmpty()) { alert("Please provide a customer signature."); return false; }
+    return true;
+}
+
+// Convert form data to JS object
+function getFormData() {
+    const formData = new FormData(form);
+    const data = {};
+    formData.forEach((value, key) => {
+        if (data[key]) {
+            if (Array.isArray(data[key])) data[key].push(value);
+            else data[key] = [data[key], value];
+        } else data[key] = value;
+    });
+    return data;
+}
+
+// Generate PDF
+async function generatePDF() {
+    const { jsPDF } = window.jspdf;
+    const formContainer = document.getElementById('form-to-print');
+    const canvas = await html2canvas(formContainer, { scale:2, useCORS:true });
+    const imgData = canvas.toDataURL('image/png');
+    const pdf = new jsPDF('p', 'mm', 'a4');
+    const pdfWidth = pdf.internal.pageSize.getWidth();
+    const pdfHeight = pdf.internal.pageSize.getHeight();
+    const ratio = canvas.width / canvas.height;
+    let imgWidth = pdfWidth - 20;
+    let imgHeight = imgWidth / ratio;
+    if(imgHeight > pdfHeight - 20){ imgHeight = pdfHeight - 20; imgWidth = imgHeight * ratio; }
+    const x = (pdfWidth - imgWidth)/2, y=10;
+    pdf.addImage(imgData,'PNG',x,y,imgWidth,imgHeight);
+    const date = document.getElementById('complainDate').value || 'report';
+    const location = document.getElementById('location').value || 'location';
+    pdf.save(`MaintenanceReport_${location.replace(/\s+/g,'-')}_${date}.pdf`);
+}
+
+// Generate Excel/CSV
+function generateExcel(data) {
+    const ws = XLSX.utils.json_to_sheet([data]);
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, "Report");
+    const date = data.complainDate || 'report';
+    const location = data.location || 'location';
+    XLSX.writeFile(wb, `MaintenanceData_${location.replace(/\s+/g,'-')}_${date}.xlsx`);
+}
+
+form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if(!validateForm()) return;
+    signatureDataInput.value = signaturePad.toDataURL('image/png');
+    const formData = getFormData();
+    await generatePDF();
+    generateExcel(formData);
+    alert('PDF and Excel generated successfully!');
+    form.reset();
+    signaturePad.clear();
+});
+</script>
+
+</body>
+</html><ALOASK-SEPARATE-EDITORS><ALOASK-SEPARATE-EDITORS>
